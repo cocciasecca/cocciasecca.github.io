@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Gioca ad Aura Fighter VI nel browser. Tre lottatori, tre arene e un duello a colpi di aura.">
+	<title>Aura Fighter VI</title>
+	<link rel="canonical" href="https://cocciasecca.github.io/AuraFighterVI/">
+	<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+	<link rel="stylesheet" href="site.css">
+	
+</head>
+<body>
+	<header class="site-header frame">
+		<a class="brand" href="./" aria-label="Aura Fighter VI, pagina iniziale">Aura Fighter <span>VI</span></a>
+		<nav aria-label="Menu del sito">
+			<a class="menu-link" href="#comandi">Comandi</a>
+			<a class="menu-link" href="#aura-fighter-vii">In arrivo</a>
+		</nav>
+	</header>
+
+	<main class="frame">
+		<section class="hero" aria-labelledby="titolo">
+			<div class="intro">
+				<h1 id="titolo">AURA<br> FIGHTER <span>VI</span></h1>
+				<p>Tre lottatori, tre arene. Sfidati a colpi di aura contro la CPU o in due sulla stessa tastiera.</p>
+				<button type="button" class="play" id="start">Gioca nel browser <span aria-hidden="true">▶</span></button>
+			</div>
+			<div class="player" id="player">
+				<img id="preview" src="arena.webp" width="1152" height="648" alt="Gabibbo e Gino u Paninaru nella piazza del municipio">
+				<canvas id="canvas" width="1152" height="648" tabindex="0" aria-label="Aura Fighter VI" hidden></canvas>
+				<div class="loading" id="loading" hidden>
+					<img src="favicon.png" width="80" height="80" alt="">
+					<progress id="progress" max="1" aria-label="Caricamento del gioco"></progress>
+				</div>
+			</div>
+			<p class="status" id="status" role="status" hidden></p>
+			<button type="button" class="fullscreen" id="fullscreen" hidden>Schermo intero</button>
+		</section>
+
+		<section class="controls" id="comandi" aria-labelledby="titolo-comandi">
+			<h2 id="titolo-comandi">Comandi</h2>
+			<p>Premi <kbd>Invio</kbd> dopo l’intro, scorri i post con <kbd>↑</kbd> <kbd>↓</kbd> e conferma la sfida con <kbd>Invio</kbd>.</p>
+			<table>
+				<thead><tr><th scope="col">In battaglia</th><th scope="col">Giocatore 1</th><th scope="col">Giocatore 2</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">Mosse</th><td><kbd>Q W E R T</kbd></td><td><kbd>Y U I O P</kbd></td></tr>
+					<tr><th scope="row">Combo</th><td><kbd>S X Z</kbd></td><td><kbd>N J M</kbd></td></tr>
+					<tr><th scope="row">67</th><td><kbd>X</kbd> <kbd>Z</kbd></td><td><kbd>N</kbd> <kbd>M</kbd></td></tr>
+					<tr><th scope="row">Parata</th><td><kbd>A</kbd></td><td><kbd>H</kbd></td></tr>
+				</tbody>
+			</table>
+			<p><kbd>Esc</kbd> mette in pausa. <kbd>F2</kbd> cambia tra CPU e due giocatori.</p>
+		</section>
+
+		<section class="sequel" id="aura-fighter-vii" aria-labelledby="titolo-vii">
+			<div>
+				<h2 id="titolo-vii">Aura Fighter VII</h2>
+				<p>In arrivo dopo Aura Fighter VI.</p>
+			</div>
+			<div class="sequel-numerals" aria-hidden="true">VI <span>→</span> <strong>VII</strong></div>
+		</section>
+	</main>
+	<footer class="frame">© 2026 Andrea Barbitta &amp; Matteo Crocetti. All rights reserved.</footer>
+
+	<script src="index.js"></script>
+	<script>
+		const config = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19145064,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+		const start = document.getElementById("start");
+		const canvas = document.getElementById("canvas");
+		const player = document.getElementById("player");
+		const preview = document.getElementById("preview");
+		const loading = document.getElementById("loading");
+		const progress = document.getElementById("progress");
+		const status = document.getElementById("status");
+		const fullscreen = document.getElementById("fullscreen");
+
+		function showStatus(message) {
+			status.textContent = message;
+			status.hidden = false;
+		}
+
+		start.addEventListener("click", async () => {
+			start.disabled = true;
+			loading.hidden = false;
+			progress.removeAttribute("value");
+			showStatus("Caricamento di Aura Fighter VI…");
+			try {
+				const missing = Engine.getMissingFeatures({ threads: false });
+				if (missing.length) {
+					throw new Error(missing.join(", "));
+				}
+				const engine = new Engine(config);
+				canvas.hidden = false;
+				await engine.startGame({
+					canvas,
+					onProgress(current, total) {
+						if (total > 0) progress.value = Math.min(1, current / total);
+					},
+				});
+				preview.hidden = true;
+				loading.hidden = true;
+				start.hidden = true;
+				fullscreen.hidden = !document.fullscreenEnabled;
+				showStatus("Premi Invio per continuare.");
+				canvas.addEventListener("keydown", function dismissHint(event) {
+					if (event.key === "Enter") {
+						status.hidden = true;
+						canvas.removeEventListener("keydown", dismissHint);
+					}
+				});
+				canvas.focus();
+			} catch (error) {
+				console.error(error);
+				canvas.hidden = true;
+				loading.hidden = true;
+				start.disabled = false;
+				showStatus("Impossibile avviare il gioco. Riprova con un browser che supporta WebGL 2.");
+			}
+		});
+
+		fullscreen.addEventListener("click", async () => {
+			try {
+				await player.requestFullscreen();
+				canvas.focus();
+			} catch (error) {
+				console.error(error);
+				showStatus("Schermo intero non disponibile in questa finestra.");
+			}
+		});
+	</script>
+</body>
+</html>
