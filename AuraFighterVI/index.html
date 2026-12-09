@@ -62,7 +62,7 @@
 					<tr><th scope="row">Combo / 67</th><td><kbd>X Y B</kbd> / <kbd>← →</kbd></td><td>Quadrato, Triangolo, Cerchio / <kbd>← →</kbd></td></tr>
 				</tbody>
 			</table>
-			<p><kbd>Start</kbd> mette in pausa. <kbd>Select</kbd> riavvia il round. Le lettere mostrate in gioco seguono la disposizione Xbox.</p>
+			<p><kbd>Start</kbd> mette in pausa. <kbd>Select</kbd> riavvia il round. Le icone seguono il controller rilevato e passano ai tasti quando usi la tastiera. In Impostazioni puoi scegliere lo stile delle icone e assegnare il pad al giocatore 1 o 2.</p>
 		</section>
 
 		<section class="sequel" id="aura-fighter-vii" aria-labelledby="titolo-vii">
@@ -77,7 +77,7 @@
 
 	<script src="index.js"></script>
 	<script>
-		const config = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19150888,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+		const config = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":19169776,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 		const start = document.getElementById("start");
 		const canvas = document.getElementById("canvas");
 		const player = document.getElementById("player");
@@ -114,7 +114,7 @@
 				loading.hidden = true;
 				start.hidden = true;
 				fullscreen.hidden = !document.fullscreenEnabled;
-				const startHint = "Premi Invio o A sul controller per continuare.";
+				const startHint = "Premi Invio, A o Croce per continuare.";
 				showStatus(startHint);
 				canvas.addEventListener("keydown", function dismissHint(event) {
 					if (event.key === "Enter") {
