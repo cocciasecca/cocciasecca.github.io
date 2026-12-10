@@ -7,7 +7,7 @@
 	<title>Aura Fighter VI</title>
 	<link rel="canonical" href="https://cocciasecca.github.io/AuraFighterVI/">
 	<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
-	<link rel="stylesheet" href="site.css?v=play-options-tgh">
+	<link rel="stylesheet" href="site.css?v=loading-options">
 	
 </head>
 <body>
@@ -32,15 +32,17 @@
 				<img id="preview" src="arena.webp" width="1152" height="648" alt="Gabibbo e Gino u Paninaru nella piazza del municipio">
 				<canvas id="canvas" width="1152" height="648" tabindex="0" aria-label="Aura Fighter VI" hidden></canvas>
 				<div class="loading" id="loading" hidden>
-					<img src="favicon.png" width="80" height="80" alt="">
-					<progress id="progress" max="1" aria-label="Caricamento del gioco"></progress>
+					<div class="loading-progress">
+						<img src="favicon.png" width="80" height="80" alt="">
+						<progress id="progress" max="1" aria-label="Caricamento del gioco"></progress>
+					</div>
 				</div>
 			</div>
 			<p class="status" id="status" role="status" hidden></p>
 			<button type="button" class="fullscreen" id="fullscreen" hidden>Schermo intero</button>
 		</section>
 
-		<div class="play-options">
+		<div class="play-options" id="play-options">
 			<section class="play-option play-option--controller" id="gioca-controller" aria-labelledby="titolo-gioca-controller">
 				<h2 id="titolo-gioca-controller">Giocalo col controller</h2>
 				<p><strong>1 contro 1.</strong> Tu col pad, l’altro con la tastiera. O al contrario. O con due pad. Contro il bot, tu col controller e lui con la sua tastiera immaginaria. Le combinazioni sono infinite.</p>
@@ -101,6 +103,8 @@
 		const preview = document.getElementById("preview");
 		const loading = document.getElementById("loading");
 		const progress = document.getElementById("progress");
+		const playOptions = document.getElementById("play-options");
+		const controls = document.getElementById("comandi");
 		const status = document.getElementById("status");
 		const fullscreen = document.getElementById("fullscreen");
 
@@ -109,8 +113,14 @@
 			status.hidden = false;
 		}
 
+		function finishLoading() {
+			controls.before(playOptions);
+			loading.hidden = true;
+		}
+
 		start.addEventListener("click", async () => {
 			start.disabled = true;
+			loading.append(playOptions);
 			loading.hidden = false;
 			progress.removeAttribute("value");
 			showStatus("Caricamento di Aura Fighter VI…");
@@ -128,7 +138,7 @@
 					},
 				});
 				preview.hidden = true;
-				loading.hidden = true;
+				finishLoading();
 				start.hidden = true;
 				fullscreen.hidden = !document.fullscreenEnabled;
 				const startHint = "Premi un tasto qualsiasi o A/Croce sul controller per continuare.";
@@ -146,7 +156,7 @@
 			} catch (error) {
 				console.error(error);
 				canvas.hidden = true;
-				loading.hidden = true;
+				finishLoading();
 				start.disabled = false;
 				showStatus("Impossibile avviare il gioco. Riprova con un browser che supporta WebGL 2.");
 			}

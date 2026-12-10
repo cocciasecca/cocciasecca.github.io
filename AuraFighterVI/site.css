@@ -111,21 +111,28 @@ button:disabled { cursor: progress; opacity: .7; }
 }
 
 .player:fullscreen { border: 0; background: #0b0810; }
-.hero:has(canvas:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
-.hero:has(canvas:not([hidden])) .intro { display: none; }
-.hero:has(canvas:not([hidden])) .player { grid-column: 1 / -1; }
+.hero:has(canvas:not([hidden]), .loading:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
+.hero:has(canvas:not([hidden]), .loading:not([hidden])) .intro { display: none; }
+.hero:has(canvas:not([hidden]), .loading:not([hidden])) .player { grid-column: 1 / -1; }
+.player:has(.loading:not([hidden])) { aspect-ratio: auto; }
 
 .loading {
-	position: absolute;
-	inset: 0;
+	position: relative;
 	display: grid;
-	place-content: center;
+	gap: clamp(.85rem, 3vw, 1.5rem);
+	padding: clamp(.9rem, 3.5vw, 2rem);
+	background: #160f18f5;
+}
+
+.loading-progress {
+	display: grid;
 	justify-items: center;
 	gap: .65rem;
-	background: #160f18d9;
 }
 
 .loading img { image-rendering: pixelated; }
+.loading .play-options { margin: 0; }
+.loading .play-option { padding: clamp(1rem, 2.5vw, 1.6rem); }
 progress { width: min(13rem, 55vw); accent-color: var(--gold); }
 .status { margin: 0; color: var(--muted); }
 .status[role="status"] { grid-row: 2; grid-column: 1; }
