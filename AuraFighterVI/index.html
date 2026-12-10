@@ -7,13 +7,15 @@
 	<title>Aura Fighter VI</title>
 	<link rel="canonical" href="https://cocciasecca.github.io/AuraFighterVI/">
 	<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
-	<link rel="stylesheet" href="site.css">
+	<link rel="stylesheet" href="site.css?v=play-options">
 	
 </head>
 <body>
 	<header class="site-header frame">
 		<a class="brand" href="./" aria-label="Aura Fighter VI, pagina iniziale">Aura Fighter <span>VI</span></a>
 		<nav aria-label="Menu del sito">
+			<a class="menu-link" href="#gioca-controller">Controller</a>
+			<a class="menu-link" href="#modalita-facile">Modalità Facile</a>
 			<a class="menu-link" href="#comandi">Comandi</a>
 			<a class="menu-link" href="#aura-fighter-vii">In arrivo</a>
 		</nav>
@@ -38,6 +40,21 @@
 			<button type="button" class="fullscreen" id="fullscreen" hidden>Schermo intero</button>
 		</section>
 
+		<div class="play-options">
+			<section class="play-option play-option--controller" id="gioca-controller" aria-labelledby="titolo-gioca-controller">
+				<h2 id="titolo-gioca-controller">Giocalo col controller</h2>
+				<p><strong>1 contro 1.</strong> Tu col pad, l’altro con la tastiera. O al contrario. O con due pad. Contro il bot, tu col controller e lui con la sua tastiera immaginaria. Le combinazioni sono infinite.</p>
+				<p>Assegna il pad al giocatore 1 o 2 in <strong>Impostazioni → Comandi in due</strong>.</p>
+				<a href="#comandi-controller">Vedi i comandi del controller</a>
+			</section>
+
+			<section class="play-option play-option--easy" id="modalita-facile" aria-labelledby="titolo-modalita-facile">
+				<h2 id="titolo-modalita-facile">Troppo difficile?</h2>
+				<p>Passa da <strong>Classica</strong> a <strong>Facile</strong> e moggare i tuoi simili sarà facilissimo. Ti bastano <strong>Mogging e parata</strong>.</p>
+				<p>Su Instagoyram premi <kbd>M</kbd> sulla tastiera, <kbd>Y</kbd> su Xbox o <kbd>Triangolo</kbd> su PlayStation per cambiare modalità.</p>
+			</section>
+		</div>
+
 		<section class="controls" id="comandi" aria-labelledby="titolo-comandi">
 			<h2 id="titolo-comandi">Comandi</h2>
 			<p>Premi un tasto qualsiasi dopo l’intro, scorri i post con <kbd>↑</kbd> <kbd>↓</kbd> e conferma la sfida con <kbd>Invio</kbd>.</p>
@@ -51,7 +68,7 @@
 				</tbody>
 			</table>
 			<p><kbd>Esc</kbd> mette in pausa. <kbd>F2</kbd> cambia tra CPU e due giocatori.</p>
-			<h3>Controller</h3>
+			<h3 id="comandi-controller">Controller</h3>
 			<p>Collega il pad, avvia il gioco e premi <kbd>A</kbd> (Croce su PlayStation) per continuare. Nel telefono usa la croce direzionale per scorrere e <kbd>A</kbd> per sfidare. <kbd>RB</kbd> apre le impostazioni.</p>
 			<table>
 				<thead><tr><th scope="col">In battaglia</th><th scope="col">Xbox</th><th scope="col">PlayStation</th></tr></thead>

@@ -138,6 +138,48 @@ progress { width: min(13rem, 55vw); accent-color: var(--gold); }
 	background: var(--panel);
 }
 
+.play-options {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(.85rem, 3vw, 1.5rem);
+	margin-block: 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.play-option {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: .85rem;
+	padding: clamp(1.25rem, 3.5vw, 2rem);
+	border: 1px solid var(--line);
+	border-top: 4px solid var(--option-accent);
+	background: linear-gradient(135deg, var(--option-background), var(--panel));
+}
+
+.play-option--controller {
+	--option-accent: #68e0b7;
+	--option-background: #242f30;
+}
+
+.play-option--easy {
+	--option-accent: var(--gold);
+	--option-background: #432a2c;
+}
+
+.play-option h2 {
+	color: var(--option-accent);
+	font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+	line-height: 1.12;
+}
+
+.play-option p { margin: 0; color: var(--muted); }
+.play-option strong { color: var(--cream); }
+.play-option a {
+	margin-block-start: auto;
+	color: var(--option-accent);
+	text-underline-offset: .3em;
+}
+
 .controls { padding-block: 2rem 3rem; border-top: 1px solid var(--line); }
 h2 { margin: 0; font-size: 2rem; }
 .controls p { color: var(--muted); }
@@ -183,6 +225,7 @@ footer { padding-block: 1.1rem 2rem; border-top: 1px solid var(--line); color: v
 @media (max-width: 760px) {
 	.frame { width: calc(100% - 2rem); }
 	.hero { grid-template-columns: 1fr; gap: 1.75rem; }
+	.play-options { grid-template-columns: 1fr; }
 	.status[role="status"] { grid-row: auto; }
 	.intro p { margin-block: 1rem; }
 }
