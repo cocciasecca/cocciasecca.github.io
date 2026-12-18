@@ -7,7 +7,7 @@
 	<title>Aura Fighter VI</title>
 	<link rel="canonical" href="https://cocciasecca.github.io/AuraFighterVI/">
 	<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
-	<link rel="stylesheet" href="site.css?v=loading-options">
+	<link rel="stylesheet" href="site.css?v=suggerimenti">
 	
 </head>
 <body>
@@ -17,6 +17,7 @@
 			<a class="menu-link" href="#gioca-controller">Controller</a>
 			<a class="menu-link" href="#modalita-facile">Modalità Facile</a>
 			<a class="menu-link" href="#comandi">Comandi</a>
+			<a class="menu-link" href="#suggerimenti">Suggerimenti</a>
 			<a class="menu-link" href="#aura-fighter-vii">In arrivo</a>
 		</nav>
 	</header>
@@ -82,6 +83,20 @@
 				</tbody>
 			</table>
 			<p><kbd>Start</kbd> mette in pausa. <kbd>Select</kbd> riavvia il round. Le icone seguono il controller rilevato e passano ai tasti quando usi la tastiera. In Impostazioni puoi scegliere lo stile delle icone e assegnare il pad al giocatore 1 o 2.</p>
+		</section>
+
+		<section class="feedback" id="suggerimenti" aria-labelledby="titolo-suggerimenti">
+			<div>
+				<h2 id="titolo-suggerimenti">Dacci un suggerimento</h2>
+				<p>Cosa miglioreresti nel gioco? Quale personaggio vorresti vedere? Scrivici in italiano o in inglese.</p>
+			</div>
+			<form action="https://github.com/cocciasecca/AuraFighterVI-Web/issues/new" method="get" target="_blank" rel="noopener">
+				<input type="hidden" name="title" value="Suggerimento per Aura Fighter VI">
+				<label for="idea">Il tuo suggerimento</label>
+				<textarea id="idea" name="body" rows="4" maxlength="500" required aria-describedby="suggerimenti-limite"></textarea>
+				<p id="suggerimenti-limite">Fino a 500 caratteri. Per pubblicare la proposta nelle Issues pubbliche serve un account GitHub.</p>
+				<button type="submit" class="play">Continua su GitHub <span aria-hidden="true">↗</span></button>
+			</form>
 		</section>
 
 		<section class="sequel" id="aura-fighter-vii" aria-labelledby="titolo-vii">
